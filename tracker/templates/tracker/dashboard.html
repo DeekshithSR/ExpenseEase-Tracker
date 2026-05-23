@@ -1,0 +1,99 @@
+{% extends 'tracker/base.html' %} 
+
+{% block content %}
+{{ chart_labels|json_script:"chart-labels-data" }}
+{{ chart_values|json_script:"chart-values-data" }}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="dashboard-container">
+  <h2 class="dashboard-title">Dashboard</h2>
+  <p class="dashboard-total">Total Expenses: {{ total_expenses }}</p>
+
+  <div class="dashboard-chart-wrapper" style="max-width: 450px; margin: 30px auto; padding: 15px; border: 1px solid #ddd; border-radius: 8px; background: #fff;">
+    <h3 style="text-align: center; font-family: sans-serif; color: #333; margin-bottom: 15px;">Expense Breakdown</h3>
+    <canvas id="expensePieChart"></canvas>
+  </div>
+
+  <h3 class="dashboard-section-title">Recent Expenses</h3>
+  <table class="dashboard-table">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Amount</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for expense in expenses|slice:":5" %}
+      <tr>
+        <td>{{ expense.title }}</td>
+        <td>{{ expense.amount }} {{ expense.currency }}</td>
+        <td>{{ expense.date }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h3 class="dashboard-section-title">Budgets</h3>
+  <table class="dashboard-table">
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th>Budget Amount</th>
+        <th>Period</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for budget in budgets %}
+      <tr>
+        <td>{{ budget.category.name }}</td>
+        <td>{{ budget.amount }}</td>
+        <td>{{ budget.start_date }} to {{ budget.end_date }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+<script>
+    // 1. Read the JSON strings injected from Django backend
+    const rawLabels = JSON.parse(document.getElementById('chart-labels-data').textContent);
+    const rawValues = JSON.parse(document.getElementById('chart-values-data').textContent);
+
+    // 2. Initialize and build the Chart.js instance
+    const chartCtx = document.getElementById('expensePieChart').getContext('2d');
+    new Chart(chartCtx, {
+        type: 'pie', // Options: 'pie', 'doughnut', 'bar'
+        data: {
+            labels: rawLabels,
+            datasets: [{
+                label: 'Expenses (INR)',
+                data: rawValues,
+                backgroundColor: [
+                    'rgba(54, 162, 235, 0.75)',  // Vivid Blue
+                    'rgba(255, 99, 132, 0.75)',  // Vivid Red
+                    'rgba(255, 206, 86, 0.75)',  // Vivid Yellow
+                    'rgba(75, 192, 192, 0.75)',  // Vivid Teal
+                    'rgba(153, 102, 255, 0.75)', // Vivid Purple
+                    'rgba(255, 159, 64, 0.75)'   // Vivid Orange
+                ],
+                borderColor: '#ffffff',
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        boxWidth: 15,
+                        font: { size: 13 }
+                    }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}
+</div>
+  
