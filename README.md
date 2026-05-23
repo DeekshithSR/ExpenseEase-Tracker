@@ -6,12 +6,14 @@
   - **Categorization:** Organize expenses into categories.
   - **Reporting:** Generate detailed reports and view an intuitive dashboard.
   - **Budget Planning:** Set budgets for different expense categories.
+  - **Visualization:** Real-time data visualization via interactive Pie Charts.
 - ### **Advanced Features:**
   - **Export to PDF and Excel:** Easily export your reports for offline analysis.
 - ### **Technologies:**
   - **Frontend:** HTML, CSS, JavaScript
   - **Backend:** Django (Python)
   - **Database:** MySQL
+  - **Analytics:** Chart.js (Real-time category-wise spending visualizer)
 - ### **Brief:**
   **ExpenseEase** is a comprehensive expense tracker that helps users manage their finances by categorizing expenses, setting budgets, and generating detailed reports. With advanced export capabilities to PDF and Excel, ExpenseEase empowers you to keep track of your spending and make informed financial decisions.
 
